@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story So Far</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fdfaf1; 
+            --accent-yellow: #fde68a; 
+            --text-dark: #5a5a5a;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--accent-yellow);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero p {
+            font-style: italic;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            animation: fadeIn 2s ease;
+        }
+
+        .scroll-btn {
+            margin-top: 30px;
+            padding: 10px 25px;
+            background: var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.8rem;
+            box-shadow: var(--shadow);
+            animation: fadeIn 2.5s ease;
+            transition: 0.3s;
+        }
+        .scroll-btn:hover { background: var(--bg-color); transform: scale(1.05); }
+
+        .sparkle-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .sparkle { position: absolute; bottom: -10px; background: white; border-radius: 50%; animation: float 10s infinite linear; }
+
+        .timeline-section { padding: 80px 20px; position: relative; }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent-yellow);
+            transform: translateX(-50%);
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .memory-card {
+            width: 45%;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .memory-card.left { float: left; text-align: right; }
+        .memory-card.right { float: right; text-align: left; }
+
+        .card-content {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: 0.3s ease;
+        }
+
+        .card-content:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+
+        .card-content img {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .date { font-weight: 600; color: #d4af37; font-size: 0.85rem; }
+        .memory-card h3 { font-family: 'Playfair Display', serif; margin: 5px 0; color: #333; }
+        .memory-card p { font-size: 0.9rem; line-height: 1.5; opacity: 0.8; }
+
+        .ending {
+            padding: 100px 20px;
+            text-align: center;
+            background-color: var(--accent-yellow);
+        }
+
+        .timer-container {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .timer-box {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 15px;
+            min-width: 80px;
+            box-shadow: var(--shadow);
+        }
+
+        .timer-box span { display: block; font-size: 1.8rem; font-weight: 600; color: #d32f2f; }
+        .timer-box label { font-size: 0.75rem; text-transform: uppercase; color: #777; }
+
+        .beginning-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; margin-top: 25px; }
+
+        @media (max-width: 768px) {
+            .timeline-line { left: 20px; }
+            .memory-card { width: 85%; float: right !important; text-align: left !important; margin-left: 45px; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+
+        .clearfix::after { content: ""; clear: both; display: table; }
+    </style>
+</head>
+<body>
+
+    <div class="sparkle-container" id="sparkles"></div>
+
+    <section class="hero">
+        <h1>Our Story So Far</h1>
+        <p>Setiap momen adalah bagian favoritku.</p>
+        <a href="#timeline" class="scroll-btn">Lihat Perjalanan Kita</a>
+    </section>
+
+    <section class="timeline-section" id="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-container clearfix">
+            
+            <div class="memory-card left reveal">
+                <div class="card-content">
+                    <span class="date">17 Desember 2025</span>
+                    <h3>First Chatting</h3>
+                    <img src="https://i.postimg.cc/zB3TYjjZ/IMG-20260510-WA0009.jpg" alt="First Chat">
+                    <p>Awalnya aku iseng balesin komen kamu sekalian follow, tapi buat chat duluan waktu itu masih maloe maloe ehehe, akhirnya kamu dulu yang chat aku "hay"</p>
+                </div>
+            </div>
+
+            <div class="memory-card right reveal">
+                <div class="card-content">
+                    <span class="date">17 Desember 2025</span>
+                    <h3>First Photo</h3>
+                    <img src="https://i.postimg.cc/0QN02x9X/IMG-20260510-WA0008.jpg" alt="First Photo">
+                    <p>Fotbar pertama kitaa, inget banget dulu takut kamu nunggu lama soalnya aku masih nyari nyari foto ehehe</p>
+                </div>
+            </div>
+
+            <div class="memory-card left reveal">
+                <div class="card-content">
+                    <span class="date">17 Desember 2025</span>
+                    <h3>Panggilan Sayang</h3>
+                    <img src="https://i.postimg.cc/y8qjhwTY/IMG-20260510-WA0007.jpg" alt="Sayang">
+                    <p>Abis manggil sayang ini tuh aku baru berani ngajak pacaran (ngebut banget yaa)</p>
+                </div>
+            </div>
+
+            <div class="memory-card right reveal">
+                <div class="card-content">
+                    <span class="date">1 Januari 2026</span>
+                    <h3>Memory Favorit</h3>
+                    <img src="https://i.postimg.cc/26CXQPms/IMG-20260510-WA0006.jpg" alt="Favorite">
+                    <p>Taun baru spesial soalnya jadi new year new me, kamu inget ga waktu itu gabisa ikut ngerayain, gara gara abis jatuh dari motor</p>
+                </div>
+            </div>
+
+            <div class="memory-card left reveal">
+                <div class="card-content">
+                    <span class="date">19 April 2026</span>
+                    <h3>First Call</h3>
+                    <img src="https://i.postimg.cc/SRg0Ym9N/IMG-20260510-WA0000(1).jpg" alt="First Call">
+                    <p>Waktu itu kamu nemenin aku ngerjain tugas, inget gaa disitu aku lagi nyari tukang fotokopi yang masih buka, soalnya banyak yang udah tutup (udah malem)</p>
+                </div>
+            </div>
+
+            <div class="memory-card right reveal">
+                <div class="card-content">
+                    <span class="date">17 Mei 2026</span>
+                    <h3>Until Now</h3>
+                    <img src="https://i.postimg.cc/259BK0sj/df1fac29c5431bac113b426d1b37703c.jpg" alt="Now">
+                    <p>Dan gaa kerasa kita bisa selama inii yaa, padahal awalnya kita bener bener mulai dari sama sama gaada rasaa</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="ending">
+        <p>Makasih udahh selalu ada buat aku bakekok</p>
+        
+        <div class="timer-container">
+            <div class="timer-box">
+                <span id="days">0</span>
+                <label>Days</label>
+            </div>
+            <div class="timer-box">
+                <span id="hours">0</span>
+                <label>Hours</label>
+            </div>
+            <div class="timer-box">
+                <span id="mins">0</span>
+                <label>Mins</label>
+            </div>
+            <div class="timer-box">
+                <span id="secs">0</span>
+                <label>Secs</label>
+            </div>
+        </div>
+
+        <p class="beginning-text">and this is only the beginning</p>
+    </section>
+
+    <script>
+        function createSparkles() {
+            const container = document.getElementById('sparkles');
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                const size = Math.random() * 5 + 2 + 'px';
+                sparkle.style.width = size;
+                sparkle.style.height = size;
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.animationDuration = Math.random() * 5 + 5 + 's';
+                sparkle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const revealTop = reveals[i].getBoundingClientRect().top;
+                const revealPoint = 100;
+                if (revealTop < windowHeight - revealPoint) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        const startDate = new Date("Dec 17, 2025 00:00:00").getTime();
+
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = now - startDate;
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d;
+            document.getElementById("hours").innerText = h;
+            document.getElementById("mins").innerText = m;
+            document.getElementById("secs").innerText = s;
+        }, 1000);
+
+        createSparkles();
+        reveal();
+    </script>
+</body>
+</html>
